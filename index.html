@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rosmic Sky Ventures — Simplicity never goes out of style</title>
+    <meta
+      name="description"
+      content="Discover a collection of trendy, classy and quality 
+  pieces crefully selected to keep you looking good nd feeling confident."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="index.html" class="logo">Rosmic Sky Ventures </a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <nav class="nav-links">
+          <a href="index.html" aria-current="page">Home</a>
+          <div class="navi">
+            <a href="shop.html">Shop</a>
+            <a href="#about">About</a>
+          </div>
+        </nav>
+        <button class="cart-btn" data-cart-open aria-label="Open cart">
+          Cart <span class="badge" data-cart-count>0</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">New Collection</p>
+            <h1>Style for every version of you.</h1>
+            <p class="lead">
+              From simple elegance to standout looks, find pieces that feels
+              like you and mke every moment a little more special.
+            </p>
+            <div class="hero-actions">
+              <a href="shop.html" class="btn">Shop the collection</a>
+              <a href="#featured" class="btn btn-ghost">See bestsellers</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="blob b1">
+              <img src="images/logo.jpg" alt="Rosmic Sky Ventures" />
+            </div>
+            <div class="blob b2"></div>
+            <div class="blob b3">
+              <img src="images/rose.jpg" alt="CEO of Rosmic Sky Ventures" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="perks">
+        <div class="container perks-grid">
+          <div>
+            <strong>Free shipping</strong><span> On orders over GH₵75</span>
+          </div>
+          <div>
+            <strong>Opening Hours</strong><span> Mon-Sun 8am to 7pm</span>
+          </div>
+          <div>
+            <strong>Made to last</strong><span> Natural, durable clothing</span>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="featured">
+        <div class="container">
+          <div class="section-head">
+            <h2>Bestsellers</h2>
+            <a href="shop.html" class="link">View all →</a>
+          </div>
+          <div class="grid" id="featured-grid"></div>
+        </div>
+      </section>
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Shop by room</h2>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+        </div>
+      </section>
+      <div class="checkout">
+        <div class="checkout-container">
+          <h2>Rosmic Sky Ventures - Checkout</h2>
+          <p class="subtitle">
+            Select how you would like to receive your order
+          </p>
+
+          <!--Delivery or pickup selection-->
+          <div class="fulfillment-options">
+            <label class="option-card">
+              <input
+                type="radio"
+                name="fulfillment"
+                value="Pickup"
+                checked
+                onchange="toggleDeliveryFields()"
+              />
+              <span>🏪 Store Pickup:</span>
+            </label>
+
+            <label class="option-card">
+              <input
+                type="radio"
+                name="fulfillment"
+                value="Delivery"
+                onchange="toggleDeliveryFields()"
+              />
+              <span>🏡 Home / Office Delivery</span>
+            </label>
+          </div>
+
+          <!--pickup notice-->
+          <div id="pickup-info" class="info-box">
+            <p>
+              <strong>Store Pickup:</strong>You will pick up your order directly
+              from our shop. Click "Place Order" below to confirm availability
+              on Whatsapp.
+            </p>
+          </div>
+
+          <!--delievery details-->
+          <form id="checkout-form">
+            <div id="delivery-fields" class="hidden">
+              <h3>Delivery Details</h3>
+
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Ama Mensah"
+                  id="fullName"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phoneNumber">Phone Number *</label>
+                <input
+                  type="tel"
+                  placeholder="e.g. 024 123 4567"
+                  id="phoneNumber"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="location">Location *</label>
+                <textarea
+                  id="location"
+                  rows="3"
+                  placeholder="e.g. Osu, Accra - Near Oxford Street (include landmarks)"
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <!--Action buttons-->
+            <div class="button-group">
+              <button type="submit" class="btn btn-primary">
+                Place Order via Whatsapp
+              </button>
+              <button type="button" id="enquireBtn" class="btn btn-secondary">
+                More Enquires
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <section class="section" id="about">
+        <div class="container about">
+          <h2>About us</h2>
+          <p>
+            Rosmic Sky Ventures began with the desire to provide people with
+            clothing that combines comfort, functionality and personal style.
+            Through quality products, excellent customer service and a
+            commitment to evolving with fashion trends, we strive to build a
+            brand that inspires confidence and individuality.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          &copy; <span id="year"></span> Rosmic Sky Ventures. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+    <!-- Cart drawer -->
+    <div class="overlay" data-cart-close></div>
+    <aside
+      class="cart"
+      id="cart"
+      aria-hidden="true"
+      aria-label="Shopping 
+    cart"
+    >
+      <div class="cart-head">
+        <h2>Your cart</h2>
+        <button
+          class="icon-btn"
+          data-cart-close
+          aria-label="Close 
+    cart"
+        >
+          ✕
+        </button>
+      </div>
+      <ul class="cart-items" id="cart-items"></ul>
+      <div class="cart-foot">
+        <div class="cart-total">
+          <span>Total</span><strong id="cart-total">GH₵0.00</strong>
+        </div>
+        <button class="btn btn-block" data-checkout>Checkout</button>
+      </div>
+    </aside>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>
